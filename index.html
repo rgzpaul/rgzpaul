@@ -8,8 +8,8 @@
 <meta property="og:title" content="Paul (rgzpaul), Full-stack Web Developer">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://github.com/rgzpaul.png">
-<meta name="theme-color" content="#0f141b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f141b'/%3E%3Cpath d='M16 6l2.9 6.2 6.8.8-5 4.6 1.3 6.7L16 21l-6 3.3 1.3-6.7-5-4.6 6.8-.8z' fill='%23e8b64c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1c1830">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c8c4fa'/%3E%3Cpath d='M16 6l2.9 6.2 6.8.8-5 4.6 1.3 6.7L16 21l-6 3.3 1.3-6.7-5-4.6 6.8-.8z' fill='%231c1830'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -18,34 +18,34 @@
 <style>
   :root {
     color-scheme: dark;
-    --void: oklch(0.17 0.012 255);
-    --hull: oklch(0.205 0.012 255);
-    --deck: oklch(0.24 0.013 255);
-    --ink: oklch(0.95 0.005 255);
-    --ink-2: oklch(0.80 0.008 255);
-    --ink-3: oklch(0.67 0.01 255);
-    --ink-4: oklch(0.54 0.01 255);
-    --line: oklch(1 0 0 / 0.08);
-    --line-strong: oklch(1 0 0 / 0.16);
-    --star: oklch(0.82 0.13 82);
-    --star-ink: oklch(0.20 0.03 80);
-    --orbit: oklch(0.72 0.15 150);
+    --void: oklch(0.18 0.03 285);
+    --hull: oklch(0.215 0.035 285);
+    --deck: oklch(0.255 0.04 285);
+    --ink: oklch(0.96 0.012 285);
+    --ink-2: oklch(0.83 0.02 285);
+    --ink-3: oklch(0.71 0.025 285);
+    --ink-4: oklch(0.58 0.025 285);
+    --line: oklch(0.85 0.06 285 / 0.10);
+    --line-strong: oklch(0.85 0.06 285 / 0.20);
+    --star: oklch(0.84 0.075 285);
+    --star-ink: oklch(0.22 0.05 285);
+    --note: oklch(0.91 0.12 95);
   }
   @media (prefers-color-scheme: light) {
     :root {
       color-scheme: light;
-      --void: oklch(0.985 0.003 255);
-      --hull: oklch(1 0 0);
-      --deck: oklch(0.965 0.004 255);
-      --ink: oklch(0.22 0.015 255);
-      --ink-2: oklch(0.40 0.015 255);
-      --ink-3: oklch(0.50 0.012 255);
-      --ink-4: oklch(0.64 0.01 255);
-      --line: oklch(0.22 0.015 255 / 0.10);
-      --line-strong: oklch(0.22 0.015 255 / 0.18);
-      --star: oklch(0.52 0.12 68);
+      --void: oklch(0.985 0.008 285);
+      --hull: oklch(0.96 0.02 285);
+      --deck: oklch(0.93 0.03 285);
+      --ink: oklch(0.22 0.05 285);
+      --ink-2: oklch(0.38 0.05 285);
+      --ink-3: oklch(0.48 0.04 285);
+      --ink-4: oklch(0.60 0.03 285);
+      --line: oklch(0.30 0.08 285 / 0.12);
+      --line-strong: oklch(0.30 0.08 285 / 0.22);
+      --star: oklch(0.48 0.16 285);
       --star-ink: oklch(0.99 0 0);
-      --orbit: oklch(0.50 0.13 150);
+      --note: oklch(0.64 0.14 72);
     }
   }
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
@@ -68,7 +68,7 @@
     --color-line-strong: var(--line-strong);
     --color-star: var(--star);
     --color-star-ink: var(--star-ink);
-    --color-orbit: var(--orbit);
+    --color-note: var(--note);
     --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
@@ -94,7 +94,6 @@
     <ul id="navLinks" class="absolute inset-x-0 top-16 hidden flex-col border-b border-line bg-void px-5 py-2 md:static md:flex md:flex-row md:items-center md:gap-1 md:border-0 md:bg-transparent md:p-0">
       <li><a href="#about" class="block rounded-md px-3 py-2.5 text-sm text-ink-3 hover:bg-deck hover:text-ink md:py-2">Chi sono</a></li>
       <li><a href="#skills" class="block rounded-md px-3 py-2.5 text-sm text-ink-3 hover:bg-deck hover:text-ink md:py-2">Competenze</a></li>
-      <li><a href="#projects" class="block rounded-md px-3 py-2.5 text-sm text-ink-3 hover:bg-deck hover:text-ink md:py-2">Progetti</a></li>
       <li><a href="#experience" class="block rounded-md px-3 py-2.5 text-sm text-ink-3 hover:bg-deck hover:text-ink md:py-2">Esperienza</a></li>
       <li><a href="#contact" class="block rounded-md px-3 py-2.5 text-sm text-ink-3 hover:bg-deck hover:text-ink md:py-2">Contatti</a></li>
     </ul>
@@ -128,7 +127,7 @@
       <div>
         <h2 class="h2">Chi sono</h2>
         <div class="mt-6 max-w-[65ch] space-y-4 leading-relaxed text-ink-2">
-          <p>Sviluppo web full-stack in <strong class="font-medium text-ink">Minisoft</strong>: gestionali, siti e strumenti interni costruiti sul processo reale del cliente. Scrivo soprattutto in <strong class="font-medium text-ink">PHP</strong> con <strong class="font-medium text-ink">TailwindCSS</strong>, preferendo tool single-file veloci da usare e semplici da mantenere.</p>
+          <p>Sviluppo web full-stack in <strong class="font-medium text-ink">Minisoft</strong>: gestionali, siti e strumenti interni costruiti sul processo reale del cliente. Scrivo soprattutto in <strong class="font-medium text-ink">PHP</strong> con <strong class="font-medium text-ink">TailwindCSS</strong>, preferendo tool snelli, veloci da usare e semplici da mantenere.</p>
           <p>Seguo anche la parte server: hosting condiviso, server Windows in LAN con XAMPP e Apache, domini, deploy via FTP e Git. Per i siti lavoro con <strong class="font-medium text-ink">Webflow</strong>, come Premium Partner (CMS, custom code, app), e con WordPress.</p>
           <p>L'AI fa parte del mio flusso di lavoro quotidiano: Claude Code, skill e server MCP per leggere, modificare e distribuire codice direttamente dove gira.</p>
         </div>
@@ -150,7 +149,7 @@
       <div class="mb-10 break-inside-avoid">
         <h3 class="flex items-baseline gap-2 font-medium text-ink">Linguaggi <span class="font-mono text-xs tabular-nums text-ink-4" data-count></span></h3>
         <ul class="mt-3 space-y-2 text-sm leading-relaxed text-ink">
-          <li>PHP <span class="text-ink-3">(tool single-file, endpoint AJAX, cron, sessioni)</span></li>
+          <li>PHP <span class="text-ink-3">(endpoint AJAX, cron, sessioni)</span></li>
           <li>JavaScript <span class="text-ink-3">vanilla e jQuery</span></li>
           <li>Python <span class="text-ink-3">(scraping, sync, import dati)</span></li>
           <li>Rust <span class="text-ink-3">(app desktop)</span></li>
@@ -175,7 +174,7 @@
       <div class="mb-10 break-inside-avoid">
         <h3 class="flex items-baseline gap-2 font-medium text-ink">Dati <span class="font-mono text-xs tabular-nums text-ink-4" data-count></span></h3>
         <ul class="mt-3 space-y-2 text-sm leading-relaxed text-ink">
-          <li>Storage flat-file JSON</li>
+          <li>Storage su JSON</li>
           <li>Airtable <span class="text-ink-3">(API, schema, sync, formule, import CSV)</span></li>
           <li>Viste SQL e dashboard di business intelligence su dati ERP</li>
           <li>Parsing di CSV, TSV, Excel e PDF</li>
@@ -210,7 +209,7 @@
         <ul class="mt-3 space-y-2 text-sm leading-relaxed text-ink">
           <li>Hashing bcrypt, hardening delle sessioni, CSRF, rate limiting, <code class="rounded bg-deck px-1 font-mono text-xs">hash_equals</code></li>
           <li>2FA e login con codice OTP via email</li>
-          <li>Protezione di file e cartelle dal web, audit dei file esposti</li>
+          <li>Protezione delle aree riservate e audit di sicurezza</li>
           <li>Gestione di chiavi API e config condivise</li>
         </ul>
       </div>
@@ -247,83 +246,16 @@
     </div>
   </section>
 
-  <!-- PROGETTI -->
-  <section id="projects" class="border-t border-line bg-hull">
-    <div class="wrap py-20">
-      <h2 class="h2">Progetti in evidenza</h2>
-      <p class="mt-3 max-w-[60ch] text-ink-3">Tre sistemi che uso o mantengo ogni giorno, dal server al browser.</p>
-
-      <div class="mt-10 grid gap-4 lg:grid-cols-5">
-
-        <article class="card bg-void p-6 sm:p-8 lg:col-span-3 lg:row-span-2">
-          <div class="flex items-center justify-between gap-3">
-            <span class="tag"><i class="fa-solid fa-lock text-[10px]" aria-hidden="true"></i>Privato</span>
-            <i class="fa-solid fa-industry text-ink-4" aria-hidden="true"></i>
-          </div>
-          <h3 class="mt-6 text-xl font-semibold tracking-tight text-ink">Suite gestionale per la produzione</h3>
-          <p class="mt-3 leading-relaxed text-ink-2">Un insieme di gestionali web per un'azienda manifatturiera, su server Windows in LAN. Ogni reparto ha il suo modulo, i dati restano in un unico posto.</p>
-          <ul class="mt-6 flex flex-wrap items-center gap-2 font-mono text-xs text-ink-2">
-            <li class="chip font-mono text-xs">MES</li>
-            <li class="chip font-mono text-xs">SCM</li>
-            <li class="chip font-mono text-xs">CRM</li>
-            <li class="chip font-mono text-xs">e-shop</li>
-            <li class="chip font-mono text-xs">mailer</li>
-            <li class="chip font-mono text-xs">dashboard</li>
-          </ul>
-          <ul class="mt-6 space-y-2.5 text-sm text-ink-2">
-            <li class="flex gap-3"><i class="fa-solid fa-check fa-fw mt-1 text-orbit" aria-hidden="true"></i>Un tool PHP per modulo, interfaccia TailwindCSS coerente su tutta la suite</li>
-            <li class="flex gap-3"><i class="fa-solid fa-check fa-fw mt-1 text-orbit" aria-hidden="true"></i>Query dirette sul database dell'ERP aziendale per ordini, magazzino e produzione</li>
-            <li class="flex gap-3"><i class="fa-solid fa-check fa-fw mt-1 text-orbit" aria-hidden="true"></i>Deploy con script su XAMPP e Apache, accesso integrato con l'account Windows</li>
-          </ul>
-          <p class="mt-8 font-mono text-xs text-ink-4">PHP, MySQL, SQL Server, Apache, TailwindCSS</p>
-        </article>
-
-        <article class="card bg-void p-6 lg:col-span-2">
-          <div class="flex items-center justify-between gap-3">
-            <span class="tag"><i class="fa-solid fa-code-branch text-[10px]" aria-hidden="true"></i>Pubblico</span>
-            <i class="fa-solid fa-layer-group text-ink-4" aria-hidden="true"></i>
-          </div>
-          <h3 class="mt-5 text-lg font-semibold tracking-tight text-ink">Toolkit Webflow</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-2">Strumenti per lavorare su Webflow oltre il Designer: CRUD sulle collezioni CMS via API, viewer dell'HTML esportato, unione delle classi duplicate.</p>
-          <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-            <a href="https://github.com/rgzpaul/wf-html-viewer" class="link" target="_blank" rel="noopener">wf-html-viewer</a>
-            <a href="https://github.com/rgzpaul/wf-class-merger" class="link" target="_blank" rel="noopener">wf-class-merger</a>
-          </div>
-        </article>
-
-        <article class="card bg-void p-6 lg:col-span-2">
-          <div class="flex items-center justify-between gap-3">
-            <span class="tag"><i class="fa-solid fa-lock text-[10px]" aria-hidden="true"></i>Privato</span>
-            <i class="fa-solid fa-server text-ink-4" aria-hidden="true"></i>
-          </div>
-          <h3 class="mt-5 text-lg font-semibold tracking-tight text-ink">Pannello hosting e domini</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-2">Gestione dei siti dei clienti su server condivisi: deploy FTP, ricerca nei file, log delle modifiche, scadenze dei domini e fatture.</p>
-          <p class="mt-5 font-mono text-xs text-ink-4">PHP, FTP, OVH, TailwindCSS</p>
-        </article>
-
-      </div>
-
-      <div class="mt-16 flex flex-wrap items-baseline justify-between gap-4">
-        <h3 class="text-lg font-semibold tracking-tight text-ink">Altri progetti su GitHub</h3>
-        <a href="https://github.com/rgzpaul?tab=repositories" class="link text-sm" target="_blank" rel="noopener">Tutti i repository</a>
-      </div>
-      <div id="repos" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
-        <div class="card h-32 animate-pulse bg-void"></div>
-        <div class="card h-32 animate-pulse bg-void"></div>
-        <div class="card hidden h-32 animate-pulse bg-void lg:block"></div>
-      </div>
-    </div>
-  </section>
-
   <!-- ESPERIENZA -->
-  <section id="experience" class="wrap py-20">
+  <section id="experience" class="border-t border-line">
+    <div class="wrap py-20">
     <h2 class="h2">Esperienza</h2>
     <p class="mt-3 font-mono text-sm text-ink-4">$ git log --graph --career</p>
 
     <ol class="relative mt-10 border-l border-line-strong pl-8 sm:ml-2">
 
       <li class="relative pb-12">
-        <span class="absolute -left-[2.6rem] top-0.5 grid size-5 place-items-center rounded-full bg-void"><i class="fa-solid fa-star text-sm text-star" aria-hidden="true"></i></span>
+        <span class="absolute -left-[2.6rem] top-0.5 grid size-5 place-items-center rounded-full bg-void"><i class="fa-solid fa-star text-sm text-note" aria-hidden="true"></i></span>
         <p class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
           <span class="text-star">a1f3c9e</span>
           <span class="rounded-full border border-star/40 px-2 py-0.5 text-star">HEAD -&gt; main</span>
@@ -337,20 +269,6 @@
         </ul>
       </li>
 
-      <li class="relative pb-12">
-        <span class="absolute -left-[2.45rem] top-1 size-3 rounded-full border-2 border-ink-4 bg-void"></span>
-        <p class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
-          <span class="text-ink-3">7c2e0b4</span>
-          <span class="rounded-full border border-line-strong px-2 py-0.5 text-ink-3">side</span>
-          <span class="text-ink-4">in corso</span>
-        </p>
-        <h3 class="mt-3 text-lg font-semibold tracking-tight text-ink">Progetti personali</h3>
-        <ul class="mt-3 max-w-[65ch] space-y-2 text-sm leading-relaxed text-ink-2">
-          <li>Utility open source: date picker, DOM inspector, toolkit per Webflow.</li>
-          <li>App per allenamento e alimentazione: habit tracker, diet tracker, calcolo 1RM.</li>
-        </ul>
-      </li>
-
       <!-- Aggiungi qui altre esperienze copiando il blocco <li> sopra -->
 
       <li class="relative">
@@ -361,6 +279,7 @@
       </li>
 
     </ol>
+    </div>
   </section>
 
   <!-- CONTATTI -->
@@ -400,7 +319,7 @@
 <footer class="border-t border-line">
   <div class="wrap flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-ink-4">
     <p>&copy; <span id="year">2026</span> Paul</p>
-    <p class="flex items-center gap-2"><i class="fa-solid fa-star text-star" aria-hidden="true"></i>From the code to the stars</p>
+    <p class="flex items-center gap-2"><i class="fa-solid fa-star text-note" aria-hidden="true"></i>From the code to the stars</p>
   </div>
 </footer>
 
@@ -423,34 +342,6 @@
   });
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  const GH_USER = 'rgzpaul';
-  const HIDE = ['rgzpaul'];
-  const reposEl = document.getElementById('repos');
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const fmtDate = d => new Date(d).toLocaleDateString('it-IT', { month: 'short', year: 'numeric' });
-
-  fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=pushed`)
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(repos => {
-      const list = repos.filter(r => !r.fork && !r.archived && !HIDE.includes(r.name));
-      if (!list.length) {
-        reposEl.innerHTML = '<p class="text-sm text-ink-3 sm:col-span-2 lg:col-span-3">Nessun repository pubblico al momento.</p>';
-        return;
-      }
-      reposEl.innerHTML = list.map(r => `
-        <a href="${esc(r.html_url)}" target="_blank" rel="noopener" class="card group flex flex-col bg-void p-5 transition-[border-color,background-color] duration-150 hover:border-line-strong hover:bg-deck focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-star">
-          <span class="flex items-center gap-2 font-mono text-sm font-medium text-ink group-hover:text-star"><i class="fa-regular fa-folder text-ink-4" aria-hidden="true"></i><span class="truncate">${esc(r.name)}</span></span>
-          <span class="mt-2 line-clamp-2 text-sm text-ink-3">${esc(r.description) || 'Nessuna descrizione.'}</span>
-          <span class="mt-auto flex items-center gap-4 pt-4 font-mono text-xs text-ink-4">
-            ${r.language ? `<span>${esc(r.language)}</span>` : ''}
-            ${r.stargazers_count ? `<span class="tabular-nums"><i class="fa-solid fa-star text-star" aria-hidden="true"></i> ${r.stargazers_count}</span>` : ''}
-            <span class="ml-auto">${fmtDate(r.pushed_at)}</span>
-          </span>
-        </a>`).join('');
-    })
-    .catch(() => {
-      reposEl.innerHTML = '<p class="text-sm text-ink-3 sm:col-span-2 lg:col-span-3">Impossibile caricare i progetti da GitHub ora. <a class="link" href="https://github.com/rgzpaul?tab=repositories" target="_blank" rel="noopener">Vedili direttamente sul profilo</a>.</p>';
-    });
 </script>
 </body>
 </html>
